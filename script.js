@@ -23,8 +23,68 @@ const switchAuth = document.getElementById("switchAuth");
 const authMessage = document.getElementById("authMessage");
 const usernameGroup = document.getElementById("usernameGroup");
 
+const mainMenu = document.getElementById("mainMenu");
+const pageContent = document.getElementById("pageContent");
+const adminMenuBtn = document.getElementById("adminMenuBtn");
+
+let currentRole = null;
+
 // =====================================
-// MỞ GIAO DIỆN ĐĂNG NHẬP
+// HIỂN THỊ GIAO DIỆN
+// =====================================
+
+function showLoggedInUI(profile) {
+    currentRole = profile.role;
+
+    authSection.style.display = "none";
+    mainMenu.style.display = "flex";
+    pageContent.style.display = "block";
+
+    document.querySelector(".hero").style.display = "none";
+    document.querySelector(".features").style.display = "none";
+
+    document.getElementById("loginBtn").style.display = "none";
+
+    adminMenuBtn.style.display =
+        profile.role === "admin" ? "block" : "none";
+
+    showPage("home");
+}
+
+// =====================================
+// CHUYỂN TRANG
+// =====================================
+
+function showPage(page) {
+    const pages = {
+        home: "homePage",
+        orders: "ordersPage",
+        history: "historyPage",
+        account: "accountPage",
+        admin: "adminPage"
+    };
+
+    if (page === "admin" && currentRole !== "admin") {
+        alert("Bạn không có quyền truy cập!");
+        return;
+    }
+
+    Object.values(pages).forEach(id => {
+        document.getElementById(id).style.display = "none";
+    });
+
+    const target = pages[page];
+
+    if (target) {
+        document.getElementById(target).style.display = "block";
+    }
+}
+
+// Cho phép các nút HTML gọi hàm
+window.showPage = showPage;
+
+// =====================================
+// MỞ ĐĂNG NHẬP / ĐĂNG KÝ
 // =====================================
 
 document.getElementById("loginBtn").addEventListener("click", () => {
@@ -40,14 +100,16 @@ document.getElementById("startBtn").addEventListener("click", () => {
 });
 
 // =====================================
-// CHUYỂN ĐĂNG NHẬP / ĐĂNG KÝ
+// CHUYỂN CHẾ ĐỘ ĐĂNG NHẬP
 // =====================================
 
 function setAuthMode(register) {
     isRegisterMode = register;
     authMessage.textContent = "";
 
-    authTitle.textContent = register ? "TẠO TÀI KHOẢN" : "ĐĂNG NHẬP";
+    authTitle.textContent = register
+        ? "TẠO TÀI KHOẢN"
+        : "ĐĂNG NHẬP";
 
     authDescription.textContent = register
         ? "Tham gia Roblox Boost ngay hôm nay"
@@ -62,6 +124,7 @@ function setAuthMode(register) {
         : "Chưa có tài khoản? Đăng ký";
 
     document.getElementById("username").required = register;
+
     document.getElementById("password").autocomplete =
         register ? "new-password" : "current-password";
 }
@@ -71,7 +134,23 @@ switchAuth.addEventListener("click", () => {
 });
 
 // =====================================
-// XỬ LÝ ĐĂNG KÝ / ĐĂNG NHẬP
+// LẤY PROFILE
+// =====================================
+
+async function loadProfile(user) {
+    const { data: profile, error } = await supabaseClient
+        .from("profiles")
+        .select("username, role")
+        .eq("id", user.id)
+        .single();
+
+    if (error) throw error;
+
+    showLoggedInUI(profile);
+}
+
+// =====================================
+// ĐĂNG KÝ / ĐĂNG NHẬP
 // =====================================
 
 authForm.addEventListener("submit", async (event) => {
@@ -101,14 +180,10 @@ authForm.addEventListener("submit", async (event) => {
 
             if (error) throw error;
 
-            if (!data.session) {
-                authMessage.style.color = "#60a5fa";
-                authMessage.textContent =
-                    "Đăng ký thành công! Hãy kiểm tra email để xác nhận tài khoản.";
-            } else {
-                authMessage.style.color = "#4ade80";
-                authMessage.textContent = "Đăng ký thành công!";
-            }
+            authMessage.style.color = "#60a5fa";
+            authMessage.textContent = !data.session
+                ? "Đăng ký thành công! Hãy kiểm tra email để xác nhận tài khoản."
+                : "Đăng ký thành công! Bạn có thể sử dụng tài khoản.";
 
         } else {
             const { data, error } =
@@ -119,19 +194,7 @@ authForm.addEventListener("submit", async (event) => {
 
             if (error) throw error;
 
-            const { data: profile, error: profileError } =
-                await supabaseClient
-                    .from("profiles")
-                    .select("username, role")
-                    .eq("id", data.user.id)
-                    .single();
-
-            if (profileError) throw profileError;
-
-            authMessage.style.color = "#4ade80";
-            authMessage.textContent =
-                "Xin chào " + (profile.username || email) +
-                "! Quyền: " + profile.role;
+            await loadProfile(data.user);
 
             authForm.reset();
         }
@@ -139,6 +202,7 @@ authForm.addEventListener("submit", async (event) => {
     } catch (error) {
         authMessage.style.color = "#f87171";
         authMessage.textContent = error.message;
+
     } finally {
         authSubmit.disabled = false;
         authSubmit.textContent = isRegisterMode
@@ -146,6 +210,28 @@ authForm.addEventListener("submit", async (event) => {
             : "ĐĂNG NHẬP";
     }
 });
+
+// =====================================
+// KIỂM TRA PHIÊN ĐĂNG NHẬP KHI MỞ WEB
+// =====================================
+
+async function checkSession() {
+    mainMenu.style.display = "none";
+    pageContent.style.display = "none";
+    adminMenuBtn.style.display = "none";
+
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error || !data.session) return;
+
+    try {
+        await loadProfile(data.session.user);
+    } catch (error) {
+        console.error("Không tải được profile:", error.message);
+    }
+}
+
+checkSession();
 
 // =====================================
 // ĐĂNG XUẤT
@@ -159,6 +245,7 @@ async function logout() {
         return;
     }
 
-    alert("Đã đăng xuất!");
     location.reload();
 }
+
+window.logout = logout;
