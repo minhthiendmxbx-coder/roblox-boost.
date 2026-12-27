@@ -4,7 +4,7 @@
 // =====================================
 
 const SUPABASE_URL = "https://unzncfmespkqlzbbsszb.supabase.co";
-const SUPABASE_KEY = "DAN_PUBLISHABLE_KEY_CUA_BAN_VAO_DAY";
+const SUPABASE_KEY = "sb_publishable_0XAKCQ8oCi4gq6OL-bj1qg_y69D_R4C";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
