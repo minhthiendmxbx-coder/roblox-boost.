@@ -4,29 +4,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Roblox Boost</title>
+
   <link rel="stylesheet" href="style.css">
+
+  <!-- Supabase JavaScript Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
 
+  <!-- NAVIGATION -->
   <header class="navbar">
-    <div class="logo">ROBLOX <span>BOOST</span></div>
+    <div class="logo">
+      ROBLOX <span>BOOST</span>
+    </div>
+
     <button id="loginBtn">Đăng nhập</button>
   </header>
 
   <main>
+
+    <!-- HOME -->
     <section class="hero">
       <div class="tag">ROBLOX BOOST SERVICE</div>
-      <h1>THEO DÕI ĐƠN<br><span>CÀY THUÊ</span></h1>
+
+      <h1>
+        THEO DÕI ĐƠN<br>
+        <span>CÀY THUÊ</span>
+      </h1>
+
       <p>
-        Theo dõi tiến độ đơn hàng Roblox
-        của bạn mọi lúc, mọi nơi.
+        Theo dõi tiến độ đơn hàng Roblox của bạn
+        mọi lúc, mọi nơi.
       </p>
+
       <button class="main-btn" id="startBtn">
         Bắt đầu ngay
       </button>
     </section>
 
+    <!-- SERVICES -->
     <section class="features">
       <h2>DỊCH VỤ CỦA CHÚNG TÔI</h2>
 
@@ -39,7 +58,7 @@
       <div class="feature-card">
         <div class="feature-icon">📊</div>
         <h3>Tiến độ trực tiếp</h3>
-        <p>Xem tiến độ cày thuê được cập nhật.</p>
+        <p>Xem tiến độ do Admin cập nhật.</p>
       </div>
 
       <div class="feature-card">
@@ -48,57 +67,68 @@
         <p>Xem lại các đơn đã hoàn thành.</p>
       </div>
     </section>
- 
-<section class="auth-section" id="authSection" style="display:none;">
-  <div class="auth-card">
-    <h2 id="authTitle">ĐĂNG NHẬP</h2>
-    <p id="authDescription">Chào mừng trở lại Roblox Boost</p>
 
-    <form id="authForm">
-      <div id="usernameGroup" style="display:none;">
-        <input
-          type="text"
-          id="username"
-          placeholder="Tên người dùng"
-          autocomplete="username"
-        >
+    <!-- LOGIN / REGISTER -->
+    <section class="auth-section" id="authSection" style="display:none;">
+
+      <div class="auth-card">
+
+        <h2 id="authTitle">ĐĂNG NHẬP</h2>
+
+        <p id="authDescription">
+          Chào mừng trở lại Roblox Boost
+        </p>
+
+        <form id="authForm">
+
+          <div id="usernameGroup" style="display:none;">
+            <input
+              type="text"
+              id="username"
+              placeholder="Tên người dùng"
+              autocomplete="username"
+            >
+          </div>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Email"
+            autocomplete="email"
+            required
+          >
+
+          <input
+            type="password"
+            id="password"
+            placeholder="Mật khẩu"
+            autocomplete="current-password"
+            required
+          >
+
+          <button type="submit" id="authSubmit">
+            ĐĂNG NHẬP
+          </button>
+
+        </form>
+
+        <p id="authMessage"></p>
+
+        <button type="button" id="switchAuth">
+          Chưa có tài khoản? Đăng ký
+        </button>
+
       </div>
-
-      <input
-        type="email"
-        id="email"
-        placeholder="Email"
-        autocomplete="email"
-        required
-      >
-
-      <input
-        type="password"
-        id="password"
-        placeholder="Mật khẩu"
-        autocomplete="current-password"
-        required
-      >
-
-      <button type="submit" id="authSubmit">
-        ĐĂNG NHẬP
-      </button>
-    </form>
-
-    <p id="authMessage"></p>
-
-    <button type="button" id="switchAuth">
-      Chưa có tài khoản? Đăng ký
-    </button>
-  </div>
-</section>
+    </section>
 
   </main>
 
   <footer>
     ROBLOX BOOST © 2026
   </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Load application script LAST -->
   <script src="script.js"></script>
+
 </body>
 </html>
