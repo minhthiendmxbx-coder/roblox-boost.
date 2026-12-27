@@ -116,3 +116,86 @@ footer {
   color: #68758a;
   font-size: 12px;
 }
+/* =================================
+   ROBLOX BOOST - AUTHENTICATION
+================================= */
+
+.auth-section {
+    min-height: 80vh;
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0b0f19;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 25px;
+    background: #151d2c;
+    border: 1px solid #25334b;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: #60a5fa;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    text-align: center;
+    color: #9ca3af;
+    margin-bottom: 25px;
+}
+
+#authForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#authForm input {
+    width: 100%;
+    padding: 15px;
+    background: #0b1220;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+#authForm input:focus {
+    border-color: #3b82f6;
+}
+
+#authSubmit {
+    padding: 15px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+#authSubmit:hover {
+    background: #1d4ed8;
+}
+
+#switchAuth {
+    display: block;
+    margin: 20px auto 0;
+    background: transparent;
+    color: #60a5fa;
+    font-size: 14px;
+}
+
+#authMessage {
+    color: #f87171;
+    font-size: 14px;
+    margin-top: 15px;
+    text-align: center;
+}
