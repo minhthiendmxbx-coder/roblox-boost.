@@ -122,7 +122,39 @@
     </section>
 
   </main>
+<!-- MENU SAU ĐĂNG NHẬP -->
+<nav id="mainMenu" style="display:none;">
+  <button onclick="showPage('home')">🏠 Trang chủ</button>
+  <button onclick="showPage('orders')">📦 Đơn hàng của tôi</button>
+  <button onclick="showPage('history')">📜 Lịch sử đơn hàng</button>
+  <button onclick="showPage('account')">👤 Tài khoản</button>
+  <button id="adminMenuBtn" style="display:none;"
+    onclick="showPage('admin')">🛡️ Quản lý đơn hàng</button>
+  <button onclick="logout()">Đăng xuất</button>
+</nav>
 
+<div id="pageContent" style="display:none;">
+  <section id="homePage">
+    <h2>Trang chủ Roblox Boost</h2>
+    <p>Chào mừng bạn đến với dịch vụ Roblox Boost!</p>
+  </section>
+
+  <section id="ordersPage" style="display:none;">
+    <h2>Đơn hàng của tôi</h2>
+  </section>
+
+  <section id="historyPage" style="display:none;">
+    <h2>Lịch sử đơn hàng</h2>
+  </section>
+
+  <section id="accountPage" style="display:none;">
+    <h2>Tài khoản</h2>
+  </section>
+
+  <section id="adminPage" style="display:none;">
+    <h2>Quản lý đơn hàng Admin</h2>
+  </section>
+</div>
   <footer>
     ROBLOX BOOST © 2026
   </footer>
