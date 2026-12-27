@@ -48,6 +48,51 @@
         <p>Xem lại các đơn đã hoàn thành.</p>
       </div>
     </section>
+ 
+<section class="auth-section" id="authSection" style="display:none;">
+  <div class="auth-card">
+    <h2 id="authTitle">ĐĂNG NHẬP</h2>
+    <p id="authDescription">Chào mừng trở lại Roblox Boost</p>
+
+    <form id="authForm">
+      <div id="usernameGroup" style="display:none;">
+        <input
+          type="text"
+          id="username"
+          placeholder="Tên người dùng"
+          autocomplete="username"
+        >
+      </div>
+
+      <input
+        type="email"
+        id="email"
+        placeholder="Email"
+        autocomplete="email"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Mật khẩu"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" id="authSubmit">
+        ĐĂNG NHẬP
+      </button>
+    </form>
+
+    <p id="authMessage"></p>
+
+    <button type="button" id="switchAuth">
+      Chưa có tài khoản? Đăng ký
+    </button>
+  </div>
+</section>
+
   </main>
 
   <footer>
